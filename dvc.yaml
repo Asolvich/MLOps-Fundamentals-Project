@@ -1,0 +1,38 @@
+stages:
+  split_data:
+    cmd: python src/split_data.py
+    deps:
+    - data/raw/train
+    - src/split_data.py
+    outs:
+    - data/processed
+  augment_data:
+    cmd: python src/augmentator.py
+    deps:
+    - data/processed/train
+    - src/augmentator.py
+    outs:
+    - data/augmented
+  train_original:
+    cmd: python src/original_train.py
+    deps:
+    - data/processed/train
+    - src/original_train.py
+    outs:
+    - models
+  train_augmented:
+    cmd: python src/augmented_train.py
+    deps:
+    - data/augmented
+    - src/augmented_train.py
+    outs:
+    - models_augmented
+  evaluate_models:
+    cmd: python src/evaluate_models.py
+    deps:
+    - data/processed/test_local
+    - models
+    - models_augmented
+    - src/evaluate_models.py
+    outs:
+    - metrics/evaluation_results.csv
