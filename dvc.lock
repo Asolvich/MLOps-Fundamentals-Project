@@ -1,0 +1,101 @@
+schema: '2.0'
+stages:
+  split_data:
+    cmd: python src/split_data.py
+    deps:
+    - path: data/raw/train
+      hash: md5
+      md5: e5b74c39d6b83a08f2b91cc82dada3a3.dir
+      size: 165663014
+      nfiles: 6499
+    - path: src/split_data.py
+      hash: md5
+      md5: ee9b9ede1a974826cc0f05130289d5ea
+      size: 1767
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 301aca44f5445a9152b688d0133165fe.dir
+      size: 165857729
+      nfiles: 6501
+  augment_data:
+    cmd: python src/augmentator.py
+    deps:
+    - path: data/processed/train
+      hash: md5
+      md5: 00dc817ba8702612dff8ac110d832082.dir
+      size: 133006942
+      nfiles: 5200
+    - path: src/augmentator.py
+      hash: md5
+      md5: 5dc5f65bae00733ab95f5cac7dc7c810
+      size: 2983
+    outs:
+    - path: data/augmented
+      hash: md5
+      md5: 2ba017f27089bb61c6030198d83d0d46.dir
+      size: 231429365
+      nfiles: 20797
+  train_original:
+    cmd: python src/original_train.py
+    deps:
+    - path: data/processed/train
+      hash: md5
+      md5: 00dc817ba8702612dff8ac110d832082.dir
+      size: 133006942
+      nfiles: 5200
+    - path: src/original_train.py
+      hash: md5
+      md5: 27d34485c989ee312d00f935a8314a39
+      size: 828
+    outs:
+    - path: models
+      hash: md5
+      md5: de771d3da060b3bb77875fe61dce1f24.dir
+      size: 71172872
+      nfiles: 4
+  train_augmented:
+    cmd: python src/augmented_train.py
+    deps:
+    - path: data/augmented
+      hash: md5
+      md5: 2ba017f27089bb61c6030198d83d0d46.dir
+      size: 231429365
+      nfiles: 20797
+    - path: src/augmented_train.py
+      hash: md5
+      md5: fd47d19970b40907db8b513b5dcf3076
+      size: 865
+    outs:
+    - path: models_augmented
+      hash: md5
+      md5: 03d1d7b267d9f85ae0d0fa39affdacc3.dir
+      size: 71181595
+      nfiles: 4
+  evaluate_models:
+    cmd: python src/evaluate_models.py
+    deps:
+    - path: data/processed/test_local
+      hash: md5
+      md5: 1d78b728e696dcfe86f8447c6b0ba8e9.dir
+      size: 32850787
+      nfiles: 1301
+    - path: models
+      hash: md5
+      md5: de771d3da060b3bb77875fe61dce1f24.dir
+      size: 71172872
+      nfiles: 4
+    - path: models_augmented
+      hash: md5
+      md5: 03d1d7b267d9f85ae0d0fa39affdacc3.dir
+      size: 71181595
+      nfiles: 4
+    - path: src/evaluate_models.py
+      hash: md5
+      md5: 7c57cec9ca0ee14648e7bdfe632efcf8
+      size: 579
+    outs:
+    - path: metrics/evaluation_results.csv
+      hash: md5
+      md5: 19d27b1bc65ace0c82f1fa14028e25d3
+      size: 277

@@ -20,4 +20,4 @@ MODELS = {
 }
 
 augmented_training = tr.TrainingModule(DEVICE, MODELS, OUTPUT_DIR, BATCH_SIZE, TRAIN_CSV, TRAIN_DIR)
-augmented_training.run_training()
+augmented_training.run_training(augmented=True)

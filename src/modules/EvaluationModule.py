@@ -16,7 +16,7 @@ class EvaluationModule:
         self.RESULTS_PATH = RESULTS_PATH
 
     # Оценка модели 
-    def evaluate(model, dataloader, device):
+    def evaluate(self, model, dataloader, device):
         model.eval()
         correct, total = 0, 0
         with torch.no_grad():
@@ -30,11 +30,11 @@ class EvaluationModule:
 
 
     # Загрузка модели 
-    def load_model(model_name, num_classes):
+    def load_model(self, model_name, num_classes):
         if "resnet18" in model_name:
             model = models.resnet18(weights=None)
             model.fc = nn.Linear(model.fc.in_features, num_classes)
-        elif "mobilenet_v2" in model_name:
+        elif "mobilenetv2" in model_name:
             model = models.mobilenet_v2(weights=None)
             model.classifier[1] = nn.Linear(model.classifier[1].in_features, num_classes)
         elif "efficientnet_b0" in model_name:
